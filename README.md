@@ -1,16 +1,35 @@
-# React + Vite
+# Ofri Rozner’s portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single React page built with Vite, Tailwind CSS and npm. The build renders the
+page into static HTML, then React hydrates it in the browser. No backend or
+environment variables are required.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Use Node.js 22.12 or newer and run `npm ci`, then `npm run dev`.
 
-## React Compiler
+- `npm run lint` checks source files with ESLint.
+- `npm test` checks the illustrative signals with Node’s test runner.
+- `npm run build` outputs the site in `dist/`. The temporary server-rendering
+  bundle in `dist-ssr/` is only used during the build.
+- `npm run preview` serves the built site locally.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Content and assets
 
-## Expanding the ESLint configuration
+Edit `src/content.js` for the profile, research, project evidence, skills and
+background. The research figure in `src/Research.jsx` uses simulated sequences
+from `src/signals.js`. It contains no participant data.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Replace `public/Ofri_Rozner_Resume.pdf` in place to update all download links.
+The original portrait is `public/profile.jpg`. The site serves the optimized
+`public/profile.webp`. Update `public/preview.jpg` (1200 × 630) and the metadata
+in `index.html` when changing the professional headline or portrait.
+
+## Vercel
+
+Use the existing Vercel project linked to this repository. Keep the Vite
+preset, `npm run build` and output directory `dist`. Push a reviewed branch
+to create a preview with the Git integration. Check section links, the PDF,
+and the social preview there before merging to the configured production branch.
+If the public domain changes, update `index.html`, `public/robots.txt` and
+`public/sitemap.xml` together.

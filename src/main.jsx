@@ -1,10 +1,12 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx' // This line expects the export from App.jsx
+import { StrictMode } from 'react'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import App from './App'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-  <App />
-  </React.StrictMode>,
-)
+const container = document.getElementById('root')
+const page = <StrictMode><App /></StrictMode>
+if (container.hasChildNodes()) {
+  hydrateRoot(container, page)
+} else {
+  createRoot(container).render(page)
+}
